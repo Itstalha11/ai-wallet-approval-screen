@@ -1,0 +1,464 @@
+/* The colours are AI Connect's own --aic-* tokens, from packages/design/tokens.css. */
+
+@font-face {
+  font-family: 'Reddit Sans';
+  src: url('fonts/RedditSans.ttf') format('truetype');
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Reddit Mono';
+  src: url('fonts/RedditMono.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --aic-ink: #0b0d12;
+  --aic-muted: #5e636d;
+  --aic-surface: #ffffff;
+  --aic-ground: #f6f7f9;
+  --aic-border: #e6e8ec;
+  --aic-accent: #0b0d12;
+  --aic-accent-ink: #ffffff;
+  --aic-halo: #e3f8fd;
+  --aic-stripe: #15161a;
+  --aic-focus: #046b92;
+  --aic-field-edge: #7c818b;
+  --aic-radius: 24px;
+  --card-shadow: 0 16px 48px rgba(11, 13, 18, 0.14);
+  --key-card-outline: transparent;
+  color-scheme: light;
+}
+
+[data-aic-theme='dark'] {
+  --aic-ink: #f3f4f6;
+  --aic-muted: #9aa0aa;
+  --aic-surface: #17181d;
+  --aic-ground: #0e0f13;
+  --aic-border: #2a2c33;
+  --aic-accent: #f3f4f6;
+  --aic-accent-ink: #0e0f13;
+  --aic-halo: #0c2a35;
+  --aic-focus: #0ab9f7;
+  --aic-field-edge: #747986;
+  --card-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+  --key-card-outline: var(--aic-field-edge);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--aic-ground);
+  color: var(--aic-ink);
+  font: 400 14px/20px 'Reddit Sans', system-ui, sans-serif;
+}
+
+h1,
+p,
+ul,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--aic-focus);
+  outline-offset: 3px;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Approval screen */
+
+.wallet {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+}
+
+.approval {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 440px;
+  padding: 27px;
+  border: 1px solid var(--aic-border);
+  border-radius: var(--aic-radius);
+  background: var(--aic-surface);
+  box-shadow: var(--card-shadow);
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tile {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+
+.identity-text {
+  min-width: 0;
+}
+
+/* The address is never cut: a cut address could hide a fake one. */
+.address {
+  font: 700 19px/26px 'Reddit Mono', ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+/* The name is the site's own claim, so it is the part that gets cut. */
+.claimed-name {
+  overflow: hidden;
+  color: var(--aic-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.question {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 28px;
+}
+
+.key-card {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #f8c9b8;
+  box-shadow: 0 0 0 1px var(--key-card-outline);
+  color: #0b0d12;
+}
+
+.key-card-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px 12px 14px;
+}
+
+.provider-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.provider-mark svg {
+  width: 24px;
+  height: 24px;
+}
+
+.provider-name {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 24px;
+}
+
+.room-left {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.room-stripe {
+  height: 14px;
+  background: var(--aic-stripe);
+}
+
+.room-stripe span {
+  display: block;
+  width: 75%;
+  height: 100%;
+  background: rgb(140 169 48);
+}
+
+.durations {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.duration {
+  display: flex;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--aic-border);
+  cursor: pointer;
+}
+
+.duration:hover {
+  box-shadow: inset 0 0 0 1px var(--aic-field-edge);
+}
+
+.duration:has(input:checked) {
+  background: var(--aic-halo);
+  box-shadow: inset 0 0 0 2px var(--aic-focus);
+}
+
+.duration:has(input:focus-visible) {
+  outline: 3px solid var(--aic-focus);
+  outline-offset: 3px;
+}
+
+.duration input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  appearance: none;
+  border: 1.5px solid var(--aic-field-edge);
+  border-radius: 50%;
+  background: var(--aic-surface);
+}
+
+.duration input:checked {
+  border: 2px solid var(--aic-focus);
+  background: radial-gradient(circle, var(--aic-focus) 4.75px, var(--aic-surface) 5.25px);
+}
+
+.duration input:focus-visible {
+  outline: none;
+}
+
+.duration-name,
+.duration-note {
+  display: block;
+}
+
+.duration-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.duration-note {
+  margin-top: 1px;
+  color: var(--aic-muted);
+}
+
+.facts {
+  display: grid;
+  gap: 8px;
+  color: var(--aic-muted);
+  list-style: none;
+}
+
+.facts li {
+  display: flex;
+  gap: 10px;
+}
+
+.facts svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.button {
+  min-height: 48px;
+  padding: 8px 18px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.button-primary {
+  background: var(--aic-accent);
+  color: var(--aic-accent-ink);
+}
+
+.button-secondary {
+  border-color: var(--aic-field-edge);
+  background: var(--aic-surface);
+  color: var(--aic-ink);
+}
+
+.button[aria-disabled='true'] {
+  cursor: default;
+}
+
+.button-secondary[aria-disabled='true'] {
+  opacity: 0.45;
+}
+
+.button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.button svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.durations:disabled .duration {
+  cursor: default;
+}
+
+/* Toast */
+
+.toast-region {
+  position: fixed;
+  z-index: 1;
+  top: 16px;
+  right: 16px;
+  left: 16px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 440px;
+  padding: 12px 18px 12px 14px;
+  border-radius: 14px;
+  background: var(--aic-accent);
+  box-shadow: var(--card-shadow);
+  color: var(--aic-accent-ink);
+  font-size: 15px;
+  font-weight: 600;
+  animation: toast-in 220ms ease-out;
+}
+
+.toast svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+
+/* Light and dark switch */
+
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 20px 0;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--aic-field-edge);
+  border-radius: 12px;
+  background: var(--aic-surface);
+  font-weight: 700;
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+[data-aic-theme='light'] .icon-sun,
+[data-aic-theme='dark'] .icon-moon {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  body {
+    background: var(--aic-surface);
+  }
+
+  .toast-region {
+    top: 8px;
+  }
+
+  .wallet {
+    align-items: stretch;
+    padding: 0;
+  }
+
+  .approval {
+    max-width: none;
+    padding: 28px 20px 34px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .actions {
+    margin-top: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .duration input {
+    appearance: auto;
+  }
+
+  .duration:has(input:checked) {
+    outline: 2px solid Highlight;
+  }
+}
